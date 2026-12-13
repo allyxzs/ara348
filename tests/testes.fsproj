@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>testes</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Racional.fs" Link="Racional.fs" />
+    <Compile Include="../src/Polinomio.fs" Link="Polinomio.fs" />
+    <Compile Include="../src/Quadratica.fs" Link="Quadratica.fs" />
+    <Compile Include="../src/Finito.fs" Link="Finito.fs" />
+    <Compile Include="../src/Galois.fs" Link="Galois.fs" />
+    <Compile Include="../src/Json.fs" Link="Json.fs" />
+    <Compile Include="../src/Svg.fs" Link="Svg.fs" />
+    <Compile Include="../src/Demo.fs" Link="Demo.fs" />
+    <Compile Include="../src/Web.fs" Link="Web.fs" />
+    <Compile Include="../src/Cli.fs" Link="Cli.fs" />
+    <Compile Include="Testes.fs" />
+  </ItemGroup>
+</Project>
