@@ -1,0 +1,3 @@
+# Linguagem principal do repositório: F#.
+*.fs linguist-detectable=true linguist-language=F#
+*.fsproj linguist-detectable=false
