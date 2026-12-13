@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="48" fill="#0d1117"/>
+  <rect x="10" y="10" width="340" height="340" rx="42" fill="none" stroke="#58a6ff" stroke-width="3"/>
+  <circle cx="180" cy="165" r="95" fill="none" stroke="#30363d" stroke-width="3"/>
+  <polygon points="180,70 262,213 98,213" fill="none" stroke="#1f6feb" stroke-width="2"/>
+  <line x1="180" y1="165" x2="180" y2="70" stroke="#30363d" stroke-width="2"/>
+  <line x1="180" y1="165" x2="262" y2="213" stroke="#30363d" stroke-width="2"/>
+  <line x1="180" y1="165" x2="98" y2="213" stroke="#30363d" stroke-width="2"/>
+  <circle cx="180" cy="70" r="10" fill="#3fb950"/>
+  <circle cx="262" cy="213" r="10" fill="#58a6ff"/>
+  <circle cx="98" cy="213" r="10" fill="#d29922"/>
+  <circle cx="180" cy="165" r="6" fill="#e6edf3"/>
+  <text x="180" y="322" fill="#e6edf3" font-family="monospace" font-size="34" font-weight="bold" text-anchor="middle">ARA 348</text>
+</svg>
