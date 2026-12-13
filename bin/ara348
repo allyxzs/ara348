@@ -1,0 +1,48 @@
+#!/bin/sh
+# Lançador do ARA 348 — Teoria de Galois em F#.
+# Usa DOTNET do ambiente, ou "dotnet" do PATH, ou ~/dotnet/dotnet.
+# Requer o .NET SDK 8 (https://dotnet.microsoft.com); zero pacotes externos.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+
+# HOME real (funciona até com env -i, para achar ~/dotnet e o cache)
+REAL_HOME=${HOME:-}
+if [ -z "$REAL_HOME" ]; then
+  REAL_HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+fi
+if [ -z "$HOME" ]; then
+  HOME=${REAL_HOME:-$DIR/build/.home}
+  export HOME
+fi
+
+DOTNET_BIN=${DOTNET:-}
+if [ -z "$DOTNET_BIN" ]; then
+  if command -v dotnet >/dev/null 2>&1; then
+    DOTNET_BIN=dotnet
+  else
+    # procura em ~/dotnet, dois níveis acima do projeto e em /home/*/dotnet
+    for base in "$REAL_HOME" "$DIR/../.." /home/*; do
+      if [ -n "$base" ] && [ -x "$base/dotnet/dotnet" ]; then
+        DOTNET_BIN="$base/dotnet/dotnet"
+        DOTNET_ROOT="$base/dotnet"
+        export DOTNET_ROOT
+        break
+      fi
+    done
+  fi
+  if [ -z "$DOTNET_BIN" ]; then
+    echo "Erro: .NET SDK não encontrado (procurei por dotnet no PATH e em ~/dotnet)." >&2
+    echo "Instale o .NET 8 ou aponte DOTNET para ele." >&2
+    exit 1
+  fi
+fi
+
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_NOLOGO=1
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+
+if [ ! -f build/ara348.dll ]; then
+  mkdir -p build
+  "$DOTNET_BIN" build src/ara348.fsproj -c Release -o build --nologo -v q || exit 1
+fi
+exec "$DOTNET_BIN" build/ara348.dll "$@"
